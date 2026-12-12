@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--ink-3);fo
 <section id="work">
   <div class="wrap">
     <p class="eyebrow">Selected work</p>
-    <h2 class="sec-title">Sixteen projects, and what came out of each</h2>
+    <h2 class="sec-title">Seventeen projects, and what came out of each</h2>
     <p class="sec-lede">Filter by discipline. Open a card for the method, the numbers and the figures.
     Every project links to a full case study with setup, verification, results and limitations.</p>
 
@@ -615,6 +615,25 @@ const CATS=[['all','All'],['sciml','Scientific ML'],['cfd','CFD &amp; aero'],['d
             ['automation','Design automation'],['flight','Flight systems'],['built','Built &amp; flown']];
 
 const P=[
+{id:'sandy-sil-xplane',cat:'flight',title:'SANDY software-in-the-loop: a full SAE AeroDesign mission in Simulink and X-Plane',
+ when:'Nov to Dec 2026 · TMAL08, individual project',img:'figures/sandy-sil/hero.png',hi:1,
+ blurb:'The flight software flies our 4.7 kg TMAL07 demonstrator through the complete SAE Brasil 2026 Advanced mission, glider drop included, with X-Plane 11 drawing every frame live.',
+ tags:['MATLAB','Simulink 6DOF','X-Plane 11','autopilot','V&amp;V'],
+ kv:[['Obstacle clearance','4.8 m over 0.9 m'],['Glider miss','0.03 to 0.06 m'],['Real time vs batch','5 × 10⁻¹³'],['Off-nominal cases','8, all landings valid']],
+ body:`<h4>Why</h4><p>SANDY flew twice in October 2026 without logging any data, so the SAE team had no way to rehearse the Advanced mission. This simulation is that rehearsal: obstacle take-off, a circuit with a 360° turn, release of a 0.40 kg glider that lands itself on one of four targets, and a landing inside a 100 m zone.</p>
+ <h4>What I built</h4><ul><li>A generic Aerospace Blockset 6DOF model rebuilt for SANDY, with variable mass for the separation, brake-less gear contact and a propeller model</li><li>Every unmeasured derivative re-derived from the TMAL07 geometry with DATCOM-style relations, lifting-line and strip theory, each one traceable</li><li>A successive-loop-closure autopilot, an eleven-phase mission manager and vector-field guidance; an energy-based law guides the glider</li><li>A one-way UDP link to X-Plane 11 (it renders, it never feeds back), a joystick takeover, and a browser ground station the audience can follow on their phones</li><li>The autopilot built twice: as code, and as Simulink PID blocks. The two agree within 6 cm in height over the whole mission</li></ul>
+ <h4>What it found</h4><ul><li>The spiral mode diverges (time to double 3.8 s). Level 1 needs about 4° of dihedral, which then pushes the Dutch roll below Level 1, so the yaw damper becomes flight-critical</li><li>Bank overshoots the 30° wing-joint limit by up to 3.1° because of saturation and wind-up, not the gains. Fix: a 45°/s bank-command rate limit, a frozen integrator and a 27° cap</li></ul>
+ <h4>What I learned</h4><p>How to build a defensible flight model from geometry alone, how to turn an eigenvalue into a design recommendation, where a linear autopilot design stops being true, and how to separate verification (done, three independent checks) from validation (still needs flight data, and I say so).</p>
+ <h4>Figures</h4>`,
+ figs:[['figures/sandy-sil/takeoff.gif','Take-off in X-Plane 11, flown by the Simulink autopilot'],
+       ['figures/sandy-sil/photo_vs_model.jpg','The built SANDY next to its X-Plane model, glider on the pylon'],
+       ['figures/sandy-sil/mission_overview.png','Full mission to target T1: ground track and height profile'],
+       ['figures/sandy-sil/glider_targets.png','Glider tracks from release to rest, all four targets inside 6 cm'],
+       ['figures/sandy-sil/xplane_sequence.jpg','The mission in X-Plane, start line to roll-out'],
+       ['figures/sandy-sil/mdl_SANDY_SIL_Controller.png','The flight control system subsystem in Simulink'],
+       ['figures/sandy-sil/gcs_phone.png','The live ground station on a phone']],
+ links:[['Code and run guide','https://github.com/hassaanshahid97-cyber/sandy-sil-xplane'],['Report (PDF)','https://github.com/hassaanshahid97-cyber/sandy-sil-xplane/blob/main/docs/TMAL08_SANDY_SIL_Report.pdf'],['Flight video','https://github.com/hassaanshahid97-cyber/sandy-sil-xplane/blob/main/media/sandy_sil_flight.mp4']]},
+
 {id:'physics-informed-surrogates',cat:'sciml',title:'Physics-informed surrogates with calibrated error bounds',
  when:'Jun to Aug 2026 · sole-authored, under review at EAAI',img:'figures/surrogates/hero.png',contain:true,
  blurb:'A verified finite volume solver, four JAX surrogate configurations over three seeds each, and a split-conformal allowance validated inside a coolant scheduler.',

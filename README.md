@@ -24,7 +24,7 @@ design, and UAV systems and flight test. Single-page, hand written, no framework
 | When can a model be trusted to make the decision? | Two sole-authored papers: calibrated surrogates for a scramjet coolant scheduler (under review, EAAI) and heat-shield-aware entry guidance (in preparation, AIAA JGCD) |
 | At the intersection of simulation and the flight line | Positioning and background |
 | Where I have engineered | Roles at Linköping University, NaqCoDE Technologies, Institute of Space Technology |
-| Selected engineering work | Sixteen projects: CFD, conceptual design, design automation, flight systems and research |
+| Selected engineering work | Seventeen projects, including the SANDY software-in-the-loop simulation: CFD, conceptual design, design automation, flight systems and research |
 | Master thesis | Four directions, each with what is already done and what would need a ramp-up |
 | From CAD to the flight line | Built and flown aircraft, with photographs |
 | Academic background | M.Sc. and B.Sc. coursework and grades |
